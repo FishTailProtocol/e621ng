@@ -2,6 +2,7 @@
 
 class TermsOfUsesController < ApplicationController
   respond_to :html, only: [:show]
+  before_action :skip_tos_check, only: [:show]
   before_action :admin_only, only: %i[clear_cache bump_version]
 
   def show

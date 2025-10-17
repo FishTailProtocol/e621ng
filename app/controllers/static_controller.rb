@@ -1,8 +1,20 @@
 # frozen_string_literal: true
 
 class StaticController < ApplicationController
+  before_action :skip_tos_check, only: %i[privacy rules api]
+
   def privacy
     @page_name = "e621:privacy_policy"
+    @page = format_wiki_page(@page_name)
+  end
+
+  def rules
+    @page_name = "e621:rules"
+    @page = format_wiki_page(@page_name)
+  end
+
+  def api
+    @page_name = "e621:api"
     @page = format_wiki_page(@page_name)
   end
 

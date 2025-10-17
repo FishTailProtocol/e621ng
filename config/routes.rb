@@ -492,6 +492,8 @@ Rails.application.routes.draw do
   get "/static/keyboard_shortcuts" => "static#keyboard_shortcuts", :as => "keyboard_shortcuts"
   get "/static/site_map" => "static#site_map", :as => "site_map"
   get "/static/privacy" => "static#privacy", as: "privacy_policy"
+  get "/static/rules" => "static#rules", as: "rules"
+  get "/static/api" => "static#api", as: "api"
   get "/static/takedown" => "static#takedown", as: "takedown_static"
   get "/static/terms_of_service" => redirect("/terms_of_use")
   get "/static/contact" => "static#contact", :as => "contact"
